@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light;
+  --paper: #f1e9dc;
+  --surface: #fffcf6;
+  --ink: #29271f;
+  --muted: #625e51;
+  --line: #b7ad9c;
+  --accent: #354d38;
+  --accent-hover: #263d2a;
+
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(100% - 3rem, 69rem);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 3.75rem) 0 3rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand p {
+  margin: 0;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  grid-template: 1fr 1fr / 3fr 2fr;
+  gap: 3px;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  background: var(--accent);
+}
+
+.brand-mark::before {
+  grid-row: span 2;
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.brand-mark::after {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.brand-name {
+  font: bold 1.45rem/1.05 Georgia, serif;
+}
+
+.brand-description {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  margin-top: clamp(2rem, 6vw, 5rem);
+}
+
+.intro h1 {
+  margin: 0;
+  max-width: 13ch;
+  font: 400 clamp(2.65rem, 5.7vw, 5.6rem)/0.99 Georgia, serif;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 31ch;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1rem, 1.9vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.request-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.field :is(select, input, textarea),
+button {
+  font: inherit;
+}
+
+.field :is(select, input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+textarea {
+  resize: vertical;
+}
+
+textarea::placeholder,
+select:invalid {
+  color: var(--muted);
+}
+
+select option {
+  color: var(--ink);
+}
+
+.field-hint,
+.feedback {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin-top: -0.5rem;
+  font-weight: 600;
+}
+
+.feedback[data-state="success"] {
+  color: var(--accent);
+}
+
+.feedback[data-state="error"] {
+  color: var(--ink);
+}
+
+[aria-invalid="true"] {
+  outline: 1px solid var(--accent);
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+:is(select, input, textarea, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 47rem) {
+  .page {
+    width: min(100% - 2rem, 31rem);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .intro h1 {
+    max-width: 15ch;
+  }
+
+  .intro p {
+    max-width: 39ch;
+    margin-top: 0.85rem;
+  }
+}

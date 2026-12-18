@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1e9dc">
+  <title>Форма · Мебель по вашим размерам</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/form.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Форма</p>
+        <p class="brand-description">Мебельная мастерская</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="intro">
+        <h1>Мебель по вашим размерам</h1>
+        <p>Расскажите, что хотите изготовить. Мастер уточнит детали и рассчитает стоимость</p>
+      </div>
+
+      <form class="request-form" action="/api/requests" method="post">
+        <div class="field">
+          <label for="product">Что изготовить?</label>
+          <select id="product" name="product" required>
+            <option value="" selected disabled>Выберите изделие</option>
+            <option value="wardrobe">Шкаф</option>
+            <option value="kitchen">Кухня</option>
+            <option value="shelving">Стеллаж</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="details">Примерные размеры и пожелания</label>
+          <textarea id="details" name="details" rows="3" maxlength="500"
+            placeholder="Например, 180 × 80 см, белый"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contact">Как с вами связаться?</label>
+          <input id="contact" name="contact" type="text" maxlength="64"
+            aria-describedby="contact-hint" required>
+          <p class="field-hint" id="contact-hint">Телефон или Telegram @username</p>
+        </div>
+
+        <button type="submit" disabled>Запросить расчёт</button>
+        <p class="feedback" role="status" aria-atomic="true"></p>
+        <noscript><p>Включите JavaScript, чтобы отправить заявку.</p></noscript>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
